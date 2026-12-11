@@ -1,0 +1,59 @@
+:root {
+  --primary: #6B8F82;
+  --secondary: #A3B8AE;
+  --accent: #C9A66B;
+  --background: #F4F6F5;
+  --cardBg: #FFFFFF;
+  --text: #33403A;
+  --lightText: #74827C;
+  --border: #E3E9E5;
+  --positive: #5E9C82;
+  --neutral: #A3B8AE;
+  --negative: #C08552;
+  --crypto: #5B84A6;
+  --stocks: #5E9C82;
+  --total: #8577A8;
+
+   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  /* Declarada acá (no en .main-container) a propósito: cualquier cosa que
+     se renderice por fuera del árbol de .main-container — un Portal a
+     document.body (como el Tooltip), o un Provider que envuelve a <App />
+     como hermano en vez de como padre (como el ToastProvider) — necesita
+     heredar la fuente igual, y solo lo hace si la regla vive en un
+     ancestro común real de TODO lo que se dibuja en la página. */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+}
+
+/* Animación fade-in */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 2s ease-out forwards;
+}
+
+.fade-in-y {
+  animation: modalFadeIn .5s ease-out;
+}

@@ -1,0 +1,249 @@
+.sidebar {
+  transition: width 0.2s ease, background-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--sidebarBg);
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sidebar-collapsed {
+  width: 76px;
+  padding: 20px 10px;
+  align-items: center;
+}
+
+.sidebar-expanded {
+  width: 232px;
+  padding: 20px 14px;
+}
+
+/* ─── Header / marca ───────────────────────── */
+
+.sidebar-header {
+  display: flex;
+  margin-bottom: 1.75rem;
+}
+
+.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sidebar-logo {
+  display: block;
+  border-radius: 9px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.sidebar-app-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Navegación ───────────────────────────── */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.tab-btn {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  border: 0;
+  cursor: pointer;
+  background-color: transparent;
+  color: var(--lightText);
+}
+
+.sidebar-collapsed .tab-btn {
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 4px;
+}
+
+.tab-btn:hover:not(.active) {
+  background-color: var(--background);
+  color: var(--text);
+}
+
+.tab-btn.active {
+  color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+/* Indicador de pestaña activa: barra a la izquierda, en vez de depender
+   solo del tinte de fondo — más fácil de detectar de un vistazo y es un
+   patrón familiar (VS Code, Notion, etc.). En modo colapsado se apoya
+   arriba en vez de al costado, ya que el botón se vuelve angosto. */
+.tab-btn.active::before {
+  content: "";
+  position: absolute;
+  background-color: var(--primary);
+  border-radius: 3px;
+}
+
+.sidebar-expanded .tab-btn.active::before {
+  left: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+}
+
+.sidebar-collapsed .tab-btn.active::before {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 3px;
+}
+
+.tab-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.tab-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-collapsed .tab-name {
+  font-size: 10.5px;
+}
+
+/* ─── Botón de colapsar/expandir ───────────── */
+
+.sidebar-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px dashed var(--border);
+  background-color: transparent;
+  color: var(--lightText);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-collapse-btn:hover {
+  background-color: var(--background);
+  color: var(--text);
+  border-color: var(--lightText);
+}
+
+.sidebar-collapse-btn .tab-name {
+  font-size: 12px;
+}
+
+/* ─── Pie: estado de precios + versión ─────── */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.sidebar-expanded .sidebar-footer {
+  align-items: stretch;
+}
+
+.price-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--lightText);
+  cursor: default;
+}
+
+.sidebar-collapsed .price-status {
+  flex-direction: column;
+  gap: 3px;
+}
+
+.price-status-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.price-status-icon.spin {
+  animation: price-status-spin 1.2s linear infinite;
+}
+
+@keyframes price-status-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.price-status-text {
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.sidebar-collapsed .price-status-text {
+  font-size: 9px;
+}
+
+.price-status.status-ok .price-status-icon {
+  color: var(--positive);
+}
+
+.price-status.status-warning {
+  color: var(--accent);
+}
+
+.price-status.status-warning .price-status-icon {
+  color: var(--accent);
+}
+
+.sidebar-version {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--lightText);
+  opacity: 0.7;
+}

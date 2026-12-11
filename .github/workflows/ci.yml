@@ -1,0 +1,35 @@
+name: CI
+
+# Chequeo rápido (lint + tests) para la rama de trabajo y para cualquier
+# pull request hacia main — a diferencia de release.yml, esto NUNCA
+# compila el instalador ni publica nada, así que corre en un runner
+# Linux (más rápido y barato) sin necesidad de Windows.
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm run test

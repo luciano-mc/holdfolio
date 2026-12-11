@@ -1,0 +1,75 @@
+.manual-price-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.manual-price-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Ámbar: "esto lo cargaste vos, andá revisándolo" — ni error (rojo) ni
+   normal (sin marca), un estado intermedio deliberado. */
+.manual-price-badge-manual {
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 16%, var(--cardBg));
+}
+
+/* Mismo tono que StalePriceBadge (el aviso en las StatCards de Valor
+   Total / Ganancia Latente Total): es la misma situación vista desde dos
+   lugares distintos (un activo puntual vs. el agregado), así que llevan
+   el mismo color para que se reconozcan como "lo mismo" de un vistazo. */
+.manual-price-badge-stale {
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 16%, var(--cardBg));
+}
+
+.manual-price-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--lightText, #74827c);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.manual-price-icon-btn:hover {
+  color: var(--text);
+  background-color: var(--border);
+}
+
+.manual-price-icon-btn-confirm {
+  color: var(--positive);
+}
+
+.manual-price-edit {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.manual-price-input {
+  width: 90px;
+  font-size: 13px;
+  padding: 4px 6px;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  background-color: var(--cardBg);
+  color: var(--text);
+}
+
+.manual-price-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 25%, transparent);
+}

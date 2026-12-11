@@ -1,0 +1,127 @@
+name: Release
+
+# Flujo: pusheás a main → si lint y tests pasan, se compila el instalador de
+# Windows y se publica como GitHub Release → tu app instalada lo detecta al
+# abrirse y te pregunta si querés actualizar ahora o más tarde.
+#
+# NO hace falta tocar ningún número de versión a mano: cada corrida calcula
+# su propia versión (ver el paso "Calcular la versión"). Los cambios que solo
+# tocan archivos .md (README, CLAUDE.md) no disparan release, para que no te
+# avisen de una "actualización" que no cambia nada en la app.
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**.md"
+
+# Necesario para que el GITHUB_TOKEN por defecto pueda crear la release y
+# subirle los archivos (ver README si el repo restringe este permiso).
+permissions:
+  contents: write
+
+# Si pusheás dos veces seguidas, la segunda corrida espera a que termine la
+# primera en vez de pisarla a mitad de la publicación.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # electron-builder necesita compilar EN Windows para generar bien el
+    # instalador NSIS (.exe). Para sumar macOS/Linux, ver comentario al final.
+    runs-on: windows-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+        with:
+          # Historial completo (y tags) para armar las notas de la versión a
+          # partir de los commits desde la release anterior.
+          fetch-depth: 0
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # La versión es "MAJOR.MINOR.N": MAJOR.MINOR salen del package.json (los
+      # cambiás vos a mano cuando querés marcar un salto grande, ej. 1.0 → 1.1)
+      # y N es el número de corrida de este workflow, que sube solo en cada
+      # push. Se aplica únicamente dentro del runner: no se commitea nada de
+      # vuelta al repo, así que no hay commits automáticos ni bucles de CI.
+      - name: Calcular la versión de esta release
+        id: pkg
+        shell: bash
+        run: |
+          BASE=$(node -p "require('./package.json').version.split('.').slice(0,2).join('.')")
+          VERSION="$BASE.${{ github.run_number }}"
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Versión a publicar: $VERSION"
+
+      - name: Comprobar si esa versión ya está publicada
+        id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "v${{ steps.pkg.outputs.version }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "La versión ${{ steps.pkg.outputs.version }} ya tiene una release publicada. No se hace nada."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Lint
+        if: steps.check.outputs.exists == 'false'
+        run: npm run lint
+
+      - name: Tests
+        if: steps.check.outputs.exists == 'false'
+        run: npm run test
+
+      # electron-builder toma automáticamente el archivo release-notes.md como
+      # cuerpo de la GitHub Release, y ese cuerpo es lo que tu app muestra en
+      # el modal de "Hay una actualización". Se arma con los títulos de los
+      # commits desde la release anterior (o los últimos 10 si es la primera).
+      - name: Armar las notas de la versión
+        if: steps.check.outputs.exists == 'false'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PREV_TAG=$(gh api "repos/${{ github.repository }}/releases/latest" --jq .tag_name 2>/dev/null || true)
+          if [ -n "$PREV_TAG" ] && git rev-parse -q --verify "refs/tags/$PREV_TAG" >/dev/null 2>&1; then
+            NOTES=$(git log "$PREV_TAG..HEAD" --no-merges --pretty='- %s')
+          else
+            NOTES=$(git log -n 10 --no-merges --pretty='- %s')
+          fi
+          if [ -z "$NOTES" ]; then
+            NOTES="- Mejoras y correcciones internas."
+          fi
+          printf '%s\n' "$NOTES" > release-notes.md
+          echo "Notas de la versión:"
+          cat release-notes.md
+
+      - name: Compilar y publicar el instalador de Windows
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run release
+
+# ─────────────────────────────────────────────
+# Para agregar macOS/Linux más adelante, este job pasaría a una matriz:
+#
+# strategy:
+#   matrix:
+#     os: [windows-latest, macos-latest, ubuntu-latest]
+# runs-on: ${{ matrix.os }}
+#
+# (macOS requiere certificado de firma para que el auto-update funcione.)
+# electron-builder ya genera el target correcto según el SO del runner
+# (nsis/dmg/AppImage) con la config que ya está en "build" de package.json.
+# ─────────────────────────────────────────────

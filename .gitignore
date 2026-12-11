@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# Build de la app web (Vite)
+dist/
+dist-ssr/
+
+# Instaladores generados por electron-builder
+release/
+
+# Tests / cobertura
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Variables de entorno (por si en el futuro se usa alguna clave local)
+.env
+.env.local
+
+# Editor / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,283 @@
+{
+  "settings": {
+    "settings": "Configuración",
+    "subtitle": "Personalizá moneda, idioma y apariencia de la app",
+    "currency": "Moneda",
+    "defaultCurrency": "Moneda predeterminada",
+    "language": "Idioma",
+    "interfaceLanguage": "Idioma de la interfaz",
+    "display": "Visualización",
+    "theme": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "saveSettings": "Guardar Configuración",
+    "settingsSaved": "Configuración guardada correctamente",
+    "colors": "Colores",
+    "customColors": "Personaliza los colores de la interfaz",
+    "colorPrimary": "Color primario",
+    "colorAccent": "Color de acento",
+    "colorPositive": "Ganancias",
+    "colorNegative": "Pérdidas",
+    "colorCrypto": "Criptomonedas",
+    "colorStocks": "Acciones",
+    "resetColors": "Restablecer colores",
+    "paletteLabel": "Paleta predefinida",
+    "paletteHint": "Elegí una paleta lista para usar, o ajustá cada color a mano más abajo.",
+    "paletteDefaultOption": "Tema por defecto",
+    "paletteCustomOption": "Personalizado",
+    "palette": {
+      "olive": "Oliva",
+      "golden": "Dorado",
+      "sand": "Arena",
+      "twilight": "Crepúsculo"
+    },
+    "dangerZone": {
+      "title": "Zona de Peligro",
+      "hint": "Esta acción borra todas tus transacciones y activos de forma permanente. No se puede deshacer.",
+      "deleteButton": "Borrar todos los datos",
+      "confirmTitle": "¿Borrar todos los datos?",
+      "confirmMessage": "Se eliminarán todas tus transacciones y activos para siempre. Tus preferencias (moneda, idioma, tema, colores) no se van a tocar. Esta acción NO se puede deshacer.",
+      "confirmWord": "BORRAR",
+      "confirmHint": "Escribí \"BORRAR\" para confirmar",
+      "deleteSuccess": "Todos los datos fueron eliminados."
+    },
+    "marketData": {
+      "title": "Datos de Mercado",
+      "lastUpdated": "Última actualización",
+      "never": "Nunca",
+      "refreshButton": "Actualizar ahora",
+      "refreshing": "Actualizando…",
+      "refreshSuccess": "Precios actualizados correctamente.",
+      "noAssetsToRefresh": "Todavía no tenés activos cargados para actualizar.",
+      "statusOk": "Al día",
+      "statusWarning": "Desactualizado",
+      "intervalLabel": "Actualizar precios cada",
+      "interval1": "1 minuto",
+      "interval5": "5 minutos",
+      "interval15": "15 minutos",
+      "interval30": "30 minutos",
+      "interval60": "1 hora",
+      "apiKeyLabel": "Clave de API de CoinGecko (opcional)",
+      "apiKeyPlaceholder": "Pegá tu clave acá",
+      "apiKeyHint": "La app funciona sin esto. Si cargás varios activos y ves que los precios de cripto fallan seguido, una clave gratuita de CoinGecko (Demo API Key, se consigue en su sitio) te da un límite de consultas más alto. Solo se usa para pedir precios a CoinGecko, nunca sale de tu equipo hacia otro lado."
+    },
+    "updates": {
+      "title": "Actualizaciones",
+      "versionLabel": "Versión instalada",
+      "checkButton": "Buscar actualizaciones",
+      "checking": "Buscando…",
+      "upToDate": "Ya tenés la última versión.",
+      "downloading": "Hay una versión nueva. Se está descargando en segundo plano; te vamos a avisar cuando esté lista para instalar.",
+      "checkError": "No se pudo comprobar si hay actualizaciones.",
+      "hint": "La app busca actualizaciones automáticamente al abrirse. Cuando hay una nueva versión lista, va a aparecer un aviso arriba de todo para reiniciar e instalarla."
+    }
+  },
+  "assets": {
+    "title": "Mis Activos",
+    "subtitle": "Administra y monitorea tu portafolio de inversiones",
+    "totalProfit": "Ganancia Latente Total",
+    "bestPerformance": "Mejor Rendimiento",
+    "worstPerformance": "Peor Rendimiento",
+    "listTitle": "Lista de Activos",
+    "searchPlaceholder": "Buscar activos...",
+    "filter": {
+      "all": "Todos",
+      "stocks": "Acciones",
+      "crypto": "Cripto"
+    },
+    "addButton": "Agregar",
+    "table": {
+      "asset": "Activo",
+      "type": "Tipo",
+      "amount": "Cantidad",
+      "currentPrice": "Precio Actual",
+      "totalValue": "Valor Total",
+      "avgPrice": "Precio Promedio",
+      "realizedProfit": "Ganancia FIFO",
+      "unrealizedProfit": "Ganancia Latente",
+      "roi": "ROI latente",
+      "delete": "Borrar"
+    },
+    "tooltips": {
+      "totalProfit": "Ganancia si vendieras hoy todo lo que todavía tenés en cartera, al precio actual de mercado. No incluye lo que ya vendiste.",
+      "avgPrice": "Precio promedio de compra de este activo, calculado con el método FIFO (primero en entrar, primero en salir).",
+      "realizedProfit": "Ganancia ya obtenida en las ventas de este activo: precio de venta contra el costo FIFO de cada lote vendido.",
+      "unrealizedProfit": "Ganancia si vendieras ahora tu posición actual de este activo, al precio de mercado. Todavía no la cobraste.",
+      "roi": "Rendimiento porcentual de tu posición actual, comparado contra el precio promedio de compra.",
+      "topHolding": "El activo con más peso en tu portafolio, medido en valor de mercado actual. A partir de un 40% en un solo activo, tu portafolio se considera poco diversificado."
+    },
+    "type": {
+      "crypto": "Cripto",
+      "stock": "Acción"
+    },
+    "deleteAllTitle": "Eliminar todas las transacciones de este activo",
+    "deleteAllLog": "Eliminar todas las transacciones de",
+    "transactionsTitle": "Transacciones de",
+    "transaction": {
+      "buy": "↗ Compra",
+      "sell": "↘ Venta",
+      "total": "Total",
+      "units": "unidades",
+      "at": "a"
+    },
+    "noTransactions": "No hay transacciones registradas.",
+    "confirmDeleteTitle": "¿Desea eliminar la transacción?",
+    "confirmDeleteMessage": "¿Estás seguro de que deseas eliminar esta transacción?",
+    "topHolding": "Mayor Posición",
+    "topHoldingConcentrated": "posición concentrada",
+    "manualPrice": {
+      "manualBadge": "Manual",
+      "manualTooltip": "Este precio lo cargaste vos a mano, no viene de ninguna cotización en vivo. Se va a seguir usando hasta que lo actualices o hasta que el activo consiga cotización automática.",
+      "staleBadge": "Sin cotización",
+      "staleTooltip": "No encontramos cotización automática para este símbolo (puede no tener cobertura en los proveedores disponibles, o estar mal escrito). Se muestra el precio de tu última transacción, que puede estar desactualizado. Podés cargar un precio manual para corregirlo.",
+      "editTitle": "Cargar precio manual",
+      "editManualTitle": "Editar precio manual",
+      "placeholder": "Precio actual",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "clear": "Quitar precio manual",
+      "invalid": "Ingresá un precio válido, mayor a 0.",
+      "saved": "Precio manual guardado.",
+      "staleSummaryBadge": "{{count}} sin precio en vivo",
+      "staleSummaryTooltip": "Este total incluye activos sin precio en vivo (cargado a mano o desactualizado): {{symbols}}. Puede no reflejar el valor de mercado real de esos activos."
+    }
+  },
+  "transactions": {
+    "title": "Historial de Transacciones",
+    "subtitle": "Visualiza y gestiona todas tus operaciones de compra y venta",
+    "totalBuy": "Total Compras",
+    "totalSell": "Total Ventas",
+    "netFlow": "Flujo Neto",
+    "listTitle": "Transacciones",
+    "searchPlaceholder": "Buscar transacciones...",
+    "confirmDeleteTitle": "¿Desea eliminar la transacción?",
+    "confirmDeleteMessage": "¿Estás seguro de que deseas eliminar esta transacción?",
+    "filter": {
+      "all": "Todas",
+      "buy": "Compras",
+      "sell": "Ventas",
+      "dividend": "Dividendos"
+    },
+    "range": {
+      "week": "Última semana",
+      "month": "Último mes",
+      "quarter": "Último trimestre",
+      "year": "Último año"
+    },
+    "newButton": "Nueva",
+    "table": {
+      "date": "Fecha",
+      "asset": "Activo",
+      "type": "Tipo",
+      "amount": "Cantidad",
+      "price": "Precio",
+      "total": "Total",
+      "delete": "Borrar"
+    },
+    "type": {
+      "buy": "Compra",
+      "sell": "Venta",
+      "dividend": "Dividendo"
+    },
+    "noMatches": "No hay transacciones que coincidan con los filtros seleccionados",
+    "chart": {
+      "title": "Evolución del Flujo Neto",
+      "areaLabel": "Flujo Neto",
+      "tooltip": "Diferencia acumulada entre lo que vendiste y lo que compraste a lo largo del tiempo. Negativo significa que invertiste más de lo que retiraste."
+    },
+    "totalDividends": "Ingresos Pasivos",
+    "tooltips": {
+      "dividends": "Total recibido en dividendos, sumado a lo largo del tiempo. No incluye ganancias por venta de activos."
+    }
+  },
+  "dashboard": {
+    "title": "Resumen del Portafolio",
+    "subtitle": "Gestión de inversiones personales",
+    "totalValue": "Valor Total",
+    "totalInvested": "Total Invertido",
+    "cryptoTitle": "Criptomonedas",
+    "cryptoCount": "criptomonedas",
+    "stocksTitle": "Acciones",
+    "stocksCount": "acciones",
+    "chartTitle": "Valor del Portafolio",
+    "portfolioDistribution": "Distribución del Portfolio",
+    "chart": {
+      "total": "Total",
+      "crypto": "Criptomonedas",
+      "stocks": "Acciones"
+    },
+    "cryptoTable": "Criptomonedas",
+    "stocksTable": "Acciones",
+    "annualizedReturn": "Rendimiento Anualizado",
+    "annualizedReturnTooltip": "Tasa de retorno anualizada (XIRR), calculada considerando la fecha exacta de cada compra, venta y dividendo. Necesita al menos 30 días de historial para poder calcularse.",
+    "costInvestedLabel": "Costo Invertido",
+    "chartTooltip": "La línea de Costo Invertido muestra cuánto dinero neto pusiste hasta cada fecha (compras menos ventas). La diferencia con el valor de mercado es tu ganancia o pérdida total en ese momento."
+  },
+  "portfolioDistribution": {
+    "crypto": "Criptomonedas",
+    "stocks": "Acciones",
+    "noData": "No hay datos disponibles para la distribución del portafolio."
+  },
+  "evolutionChart": {
+    "noData": "No hay datos disponibles para mostrar."
+  },
+  "assetTable": {
+    "symbol": "Símbolo",
+    "name": "Nombre",
+    "amount": "Cantidad",
+    "shares": "Acciones",
+    "totalValue": "Valor Total",
+    "currentPrice": "Precio Actual",
+    "type": {}
+  },
+  "sidebar": {
+    "title": "MMP",
+    "appName": "Portafolio",
+    "collapse": "Contraer barra lateral",
+    "expand": "Expandir barra lateral",
+    "tabs": {
+      "overview": "Resumen",
+      "assets": "Activos",
+      "transactions": "Transacciones",
+      "settings": "Configuración"
+    },
+    "priceStatus": {
+      "offline": "Sin conexión",
+      "offlineTooltip": "No hay conexión a internet. Se muestran los últimos precios guardados localmente."
+    }
+  },
+  "errors": {
+    "persistenceFailed": "No se pudieron guardar los cambios localmente. Cerrá la app con cuidado: podrías perder tus últimos cambios.",
+    "invalidTransaction": "La transacción no es válida (revisá que no estés vendiendo más de lo que tenés disponible)."
+  },
+  "updates": {
+    "modalTitle": "Nueva versión disponible: v{{version}}",
+    "installNow": "Actualizar ahora",
+    "installing": "Instalando…",
+    "later": "Más tarde",
+    "laterHint": "Te lo vamos a volver a recordar la próxima vez que abras la app.",
+    "dismiss": "Cerrar",
+    "noNotes": "Esta versión no incluye notas detalladas."
+  },
+  "backup": {
+    "title": "Copia de seguridad",
+    "hint": "Exportá tus datos a un archivo para respaldarlos, o restaurá una copia anterior. Los datos nunca salen de tu equipo.",
+    "export": "Exportar datos",
+    "import": "Importar datos",
+    "exportSuccess": "Datos exportados correctamente",
+    "exportError": "No se pudieron exportar los datos",
+    "importSuccess": "Datos importados correctamente.",
+    "importError": "No se pudo importar el archivo. Verificá que sea una copia de seguridad válida de esta app.",
+    "importCancelled": "Importación cancelada",
+    "importConfirmTitle": "¿Reemplazar tus datos actuales?",
+    "importConfirmMessage": "Se sobrescribirán todas tus transacciones y preferencias actuales con el contenido del archivo importado. Esta acción no se puede deshacer."
+  },
+  "form": {
+    "operationType": "Tipo de operación",
+    "buy": "Compra",
+    "sell": "Venta",
+    "dividend": "Dividendo",
+    "dividendAmountLabel": "Monto recibido",
+    "dividendAmountHint": "El monto total en efectivo que recibiste, no la cantidad de acciones."
+  }
+}

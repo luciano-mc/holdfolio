@@ -1,0 +1,16 @@
+.roa-card {
+  padding: 0;
+}
+
+.roa-card .roa-title {
+  margin: 0 0 16px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.roa-empty {
+  color: var(--lightText);
+  font-style: italic;
+  font-size: 0.85rem;
+  margin: 0;
+}

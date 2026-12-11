@@ -1,0 +1,16 @@
+.stale-price-summary-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  /* Empuja el badge al borde derecho de la fila de título, en vez de
+     quedar pegado justo después del ícono de ayuda. */
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 16%, var(--cardBg));
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: default;
+}

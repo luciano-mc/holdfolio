@@ -1,0 +1,68 @@
+/* Sin caja: cada estadística es un bloque de texto separado de sus
+   vecinas por una línea vertical fina (estilo extracto/ledger), en vez
+   de un recuadro con fondo y sombra propios. */
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0 4px 32px;
+  min-width: 0;
+}
+
+.summary-grid > .summary-card:first-child {
+  padding-left: 0;
+}
+
+.summary-grid > .summary-card:not(:first-child) {
+  border-left: 1px solid var(--border);
+}
+
+.summary-card-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-card-icon {
+  flex-shrink: 0;
+}
+
+.summary-card-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lightText);
+  margin: 0;
+}
+
+.summary-card-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.summary-card-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--neutral);
+}
+
+.summary-card-subtitle-positive {
+  color: var(--positive);
+}
+
+.summary-card-subtitle-negative {
+  color: var(--negative);
+}
+
+@media (max-width: 640px) {
+  .summary-grid > .summary-card:not(:first-child) {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 16px;
+  }
+}

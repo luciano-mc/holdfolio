@@ -1,0 +1,282 @@
+{
+  "settings": {
+    "settings": "Settings",
+    "subtitle": "Customize currency, language, and app appearance",
+    "currency": "Currency",
+    "defaultCurrency": "Default currency",
+    "language": "Language",
+    "interfaceLanguage": "Interface language",
+    "display": "Display",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "saveSettings": "Save Settings",
+    "settingsSaved": "Settings saved successfully",
+    "colors": "Colors",
+    "customColors": "Customize the interface colors",
+    "colorPrimary": "Primary color",
+    "colorAccent": "Accent color",
+    "colorPositive": "Gains",
+    "colorNegative": "Losses",
+    "colorCrypto": "Cryptocurrencies",
+    "colorStocks": "Stocks",
+    "resetColors": "Reset colors",
+    "paletteLabel": "Preset palette",
+    "paletteHint": "Pick a ready-made palette, or fine-tune each color below.",
+    "paletteDefaultOption": "Default theme",
+    "paletteCustomOption": "Custom",
+    "palette": {
+      "olive": "Olive",
+      "golden": "Golden",
+      "sand": "Sand",
+      "twilight": "Twilight"
+    },
+    "dangerZone": {
+      "title": "Danger Zone",
+      "hint": "This permanently deletes all your transactions and assets. It cannot be undone.",
+      "deleteButton": "Delete all data",
+      "confirmTitle": "Delete all data?",
+      "confirmMessage": "All your transactions and assets will be permanently deleted. Your preferences (currency, language, theme, colors) will not be affected. This action CANNOT be undone.",
+      "confirmWord": "DELETE",
+      "confirmHint": "Type \"DELETE\" to confirm",
+      "deleteSuccess": "All data has been deleted."
+    },
+    "marketData": {
+      "title": "Market Data",
+      "lastUpdated": "Last updated",
+      "never": "Never",
+      "refreshButton": "Refresh now",
+      "refreshing": "Refreshing…",
+      "refreshSuccess": "Prices updated successfully.",
+      "noAssetsToRefresh": "You don't have any assets to refresh yet.",
+      "statusOk": "Up to date",
+      "statusWarning": "Outdated",
+      "intervalLabel": "Refresh prices every",
+      "interval1": "1 minute",
+      "interval5": "5 minutes",
+      "interval15": "15 minutes",
+      "interval30": "30 minutes",
+      "interval60": "1 hour",
+      "apiKeyLabel": "CoinGecko API Key (optional)",
+      "apiKeyPlaceholder": "Paste your key here",
+      "apiKeyHint": "The app works fine without this. If you track many assets and crypto prices keep failing to refresh, a free CoinGecko Demo API Key (get one on their site) raises your request limit. It is only ever sent to CoinGecko to fetch prices, never anywhere else."
+    },
+    "updates": {
+      "title": "Updates",
+      "versionLabel": "Installed version",
+      "checkButton": "Check for updates",
+      "checking": "Checking…",
+      "upToDate": "You're already on the latest version.",
+      "downloading": "A new version is available. It's downloading in the background; we'll let you know when it's ready to install.",
+      "checkError": "Couldn't check for updates.",
+      "hint": "The app checks for updates automatically on startup. When a new version is ready, a banner will appear at the top to restart and install it."
+    }
+  },
+  "assets": {
+    "title": "My Assets",
+    "subtitle": "Manage and monitor your investment portfolio",
+    "totalProfit": "Total Unrealized Gain",
+    "bestPerformance": "Best Performance",
+    "worstPerformance": "Worst Performance",
+    "listTitle": "Asset List",
+    "searchPlaceholder": "Search assets...",
+    "filter": {
+      "all": "All",
+      "stocks": "Stocks",
+      "crypto": "Crypto"
+    },
+    "addButton": "Add",
+    "table": {
+      "asset": "Asset",
+      "type": "Type",
+      "amount": "Amount",
+      "currentPrice": "Current Price",
+      "totalValue": "Total Value",
+      "avgPrice": "Average Price",
+      "realizedProfit": "FIFO Gain",
+      "unrealizedProfit": "Future Gain",
+      "roi": "ROI",
+      "delete": "Delete"
+    },
+    "tooltips": {
+      "totalProfit": "The gain you'd get if you sold everything you currently hold today, at market price. Doesn't include what you've already sold.",
+      "avgPrice": "Average purchase price for this asset, calculated using FIFO (first in, first out).",
+      "realizedProfit": "Profit already made from selling this asset: sale price against the FIFO cost of each lot sold.",
+      "unrealizedProfit": "The gain you'd get if you sold your current position in this asset right now, at market price. You haven't collected it yet.",
+      "roi": "Percentage return on your current position, compared against the average purchase price.",
+      "topHolding": "The asset with the most weight in your portfolio, measured by current market value. Above 40% in a single asset, your portfolio is considered poorly diversified."
+    },
+    "type": {
+      "crypto": "Crypto",
+      "stock": "Stock"
+    },
+    "deleteAllTitle": "Delete all transactions for this asset",
+    "deleteAllLog": "Deleting all transactions for",
+    "transactionsTitle": "Transactions for",
+    "transaction": {
+      "buy": "↗ Buy",
+      "sell": "↘ Sell",
+      "total": "Total",
+      "units": "units",
+      "at": "at"
+    },
+    "noTransactions": "No transactions recorded.",
+    "confirmDeleteTitle": "Delete transaction?",
+    "confirmDeleteMessage": "Are you sure you want to delete this transaction?",
+    "topHolding": "Top Holding",
+    "topHoldingConcentrated": "concentrated position",
+    "manualPrice": {
+      "manualBadge": "Manual",
+      "manualTooltip": "You entered this price by hand, it's not coming from any live quote. It will keep being used until you update it or the asset gets automatic coverage.",
+      "staleBadge": "No quote",
+      "staleTooltip": "We couldn't find an automatic quote for this symbol (it may not be covered by the available providers, or it could be misspelled). Your last transaction's price is shown instead, which may be out of date. You can enter a manual price to fix it.",
+      "editTitle": "Enter manual price",
+      "editManualTitle": "Edit manual price",
+      "placeholder": "Current price",
+      "save": "Save",
+      "cancel": "Cancel",
+      "clear": "Remove manual price",
+      "invalid": "Enter a valid price, greater than 0.",
+      "saved": "Manual price saved.",
+      "staleSummaryBadge": "{{count}} without live price",
+      "staleSummaryTooltip": "This total includes assets without a live price (manually entered or outdated): {{symbols}}. It may not reflect the real market value of those assets."
+    }
+  },
+  "transactions": {
+    "title": "Transaction History",
+    "subtitle": "View and manage all your buy and sell operations",
+    "totalBuy": "Total Purchases",
+    "totalSell": "Total Sales",
+    "netFlow": "Net Flow",
+    "listTitle": "Transactions",
+    "searchPlaceholder": "Search transactions...",
+    "filter": {
+      "all": "All",
+      "buy": "Purchases",
+      "sell": "Sales",
+      "dividend": "Dividends"
+    },
+    "range": {
+      "week": "Last week",
+      "month": "Last month",
+      "quarter": "Last quarter",
+      "year": "Last year"
+    },
+    "newButton": "New",
+    "table": {
+      "date": "Date",
+      "asset": "Asset",
+      "type": "Type",
+      "amount": "Amount",
+      "price": "Price",
+      "total": "Total",
+      "delete": "Delete"
+    },
+    "type": {
+      "buy": "Buy",
+      "sell": "Sell",
+      "dividend": "Dividend"
+    },
+    "noMatches": "No transactions match the selected filters",
+    "chart": {
+      "title": "Net Flow Evolution",
+      "areaLabel": "Net Flow",
+      "tooltip": "Cumulative difference between what you've sold and what you've bought over time. Negative means you've invested more than you've withdrawn."
+    },
+    "totalDividends": "Passive Income",
+    "tooltips": {
+      "dividends": "Total received in dividends, added up over time. Does not include profit from selling assets."
+    },
+    "confirmDeleteTitle": "Delete this transaction?",
+    "confirmDeleteMessage": "Are you sure you want to delete this transaction?"
+  },
+  "dashboard": {
+    "title": "Portfolio Overview",
+    "subtitle": "Personal investment management",
+    "totalValue": "Total Value",
+    "totalInvested": "Total Invested",
+    "cryptoTitle": "Cryptocurrencies",
+    "cryptoCount": "cryptocurrencies",
+    "stocksTitle": "Stocks",
+    "stocksCount": "stocks",
+    "chartTitle": "Portfolio Value",
+    "portfolioDistribution": "Portfolio Distribution",
+    "chart": {
+      "total": "Total",
+      "crypto": "Cryptocurrencies",
+      "stocks": "Stocks"
+    },
+    "cryptoTable": "Cryptocurrencies",
+    "stocksTable": "Stocks",
+    "annualizedReturn": "Annualized Return",
+    "annualizedReturnTooltip": "Annualized rate of return (XIRR), calculated using the exact date of every purchase, sale, and dividend. Needs at least 30 days of history to be calculated.",
+    "costInvestedLabel": "Invested Cost",
+    "chartTooltip": "The Invested Cost line shows how much net cash you put in up to each date (buys minus sells). The gap versus market value is your total gain or loss at that point."
+  },
+  "portfolioDistribution": {
+    "crypto": "Cryptocurrencies",
+    "stocks": "Stocks",
+    "noData": "No data available for portfolio distribution."
+  },
+  "evolutionChart": {
+    "noData": "No data available."
+  },
+  "assetTable": {
+    "symbol": "Symbol",
+    "name": "Name",
+    "amount": "Amount",
+    "shares": "Shares",
+    "totalValue": "Total Value",
+    "currentPrice": "Current Price"
+  },
+  "sidebar": {
+    "title": "MPP",
+    "appName": "Portafolio",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "tabs": {
+      "overview": "Overview",
+      "assets": "Assets",
+      "transactions": "Transactions",
+      "settings": "Settings"
+    },
+    "priceStatus": {
+      "offline": "Offline",
+      "offlineTooltip": "No internet connection. Showing the last prices saved locally."
+    }
+  },
+  "errors": {
+    "persistenceFailed": "Your changes could not be saved locally. Close the app carefully: you might lose your latest changes.",
+    "invalidTransaction": "The transaction is not valid (check that you're not selling more than you currently hold)."
+  },
+  "updates": {
+    "modalTitle": "New version available: v{{version}}",
+    "installNow": "Update now",
+    "installing": "Installing…",
+    "later": "Later",
+    "laterHint": "We'll remind you again next time you open the app.",
+    "dismiss": "Close",
+    "noNotes": "This version doesn't include detailed release notes."
+  },
+  "backup": {
+    "title": "Backup",
+    "hint": "Export your data to a file to back it up, or restore a previous copy. Your data never leaves your computer.",
+    "export": "Export data",
+    "import": "Import data",
+    "exportSuccess": "Data exported successfully",
+    "exportError": "Could not export data",
+    "importSuccess": "Data imported successfully.",
+    "importError": "Could not import the file. Make sure it's a valid backup from this app.",
+    "importCancelled": "Import cancelled",
+    "importConfirmTitle": "Replace your current data?",
+    "importConfirmMessage": "All your current transactions and preferences will be overwritten with the imported file's content. This action cannot be undone."
+  },
+  "form": {
+    "operationType": "Operation type",
+    "buy": "Buy",
+    "sell": "Sell",
+    "dividend": "Dividend",
+    "dividendAmountLabel": "Amount received",
+    "dividendAmountHint": "The total cash amount you received, not a number of shares."
+  }
+}

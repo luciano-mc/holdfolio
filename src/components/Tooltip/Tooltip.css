@@ -1,0 +1,30 @@
+.tooltip-trigger {
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+}
+
+/* Portaleado a <body>: position:fixed + coordenadas en px calculadas en
+   JS a partir del trigger (ver Tooltip.jsx). Al no depender de ningún
+   ancestro para posicionarse, nunca lo recorta un overflow:auto/hidden ni
+   lo tapa un elemento hermano con su propio stacking context. */
+.tooltip-portal-text {
+  position: fixed;
+  z-index: 2000;
+  background-color: var(--cardBg);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  width: max-content;
+  max-width: 240px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border);
+  pointer-events: none;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}

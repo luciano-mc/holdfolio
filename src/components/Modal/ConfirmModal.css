@@ -1,0 +1,88 @@
+.action-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.modal {
+  background-color: var(--cardBg);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 12px;
+  width: 300px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modal-title {
+  color: var(--text);
+  font-size: 18px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.modal-message {
+  color: var(--lightText, #718096);
+  font-size: 14px;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.accept-button {
+  background-color: var(--danger);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.accept-button:hover {
+  filter: brightness(0.92);
+}
+
+.accept-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.modal-typed-confirmation-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  margin-bottom: 16px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.modal-typed-confirmation-input:focus {
+  outline: none;
+  border-color: var(--danger);
+}
+
+.cancel-button {
+  background-color: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+.cancel-button:hover {
+  background-color: var(--border);
+}

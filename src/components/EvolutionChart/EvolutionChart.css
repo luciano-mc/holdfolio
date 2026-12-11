@@ -1,0 +1,16 @@
+.evolution-chart {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.evolution-chart-title {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

@@ -1,0 +1,448 @@
+.main-container {
+  background-color: var(--background);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: flex;
+  min-height: 100vh;
+}
+
+.content-container {
+  /* Antes 1400px: en un monitor ancho (descontando la barra lateral)
+     dejaba franjas muertas de sobra a los costados, mientras el contenido
+     quedaba apretado adentro de esa columna. 1680px aprovecha bastante
+     más ese espacio sin volverse una sola línea de texto imposible de
+     leer en pantallas ultra anchas. */
+  max-width: 1680px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 28px auto 48px auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.page-header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
+
+.title {
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 0;
+  letter-spacing: -0.01em;
+}
+
+.title-h3 {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--lightText);
+  margin: 4px 0 0 0;
+  font-size: 14px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  align-items: stretch;
+}
+
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0;
+  margin-top: 40px;
+}
+
+.charts-container > *:not(:first-child) {
+  border-left: 1px solid var(--border);
+  margin-left: 32px;
+  padding-left: 32px;
+}
+
+.asset-tables {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: 40px;
+}
+
+.asset-tables > *:not(:first-child) {
+  border-left: 1px solid var(--border);
+  margin-left: 32px;
+  padding-left: 32px;
+}
+
+/* ─────────────────────────────────────────────
+   Sistema compartido de "card" + tabla + layout
+   de contenido/aside, usado por Activos y
+   Transacciones para evitar estilos duplicados
+   e inconsistentes entre páginas.
+   ───────────────────────────────────────────── */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  min-width: 0;
+  margin-top: 40px;
+}
+
+/* Layout apilado a ancho completo: usado por páginas cuya tabla principal
+   tiene muchas columnas (ej. Activos) y no le sobra espacio para compartir
+   fila con un panel lateral — a diferencia de .main-grid (8/4), acá el
+   contenido ocupa todo el ancho disponible. */
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 40px;
+  min-width: 0;
+}
+
+.grid-content {
+  grid-column: 1 / span 8;
+  min-width: 0;
+}
+
+.grid-aside {
+  grid-column: 9 / -1;
+  min-width: 0;
+}
+
+.card {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.card-header {
+  padding: 0 0 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.controls-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--lightText);
+  width: 15px;
+  height: 15px;
+}
+
+.search-input {
+  padding: 8px 14px 8px 36px;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background-color: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.search-input:focus,
+.select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.select {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  background-color: var(--background);
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.button-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Encabezados de columna ordenables — usado por la tabla de Transacciones
+   y la de Activos. Un click ordena por esa columna (asc); un segundo
+   click en la misma invierte a desc; click en otra columna reinicia a
+   desc en la nueva. */
+/* `.th.th-sortable` (y no solo `.th-sortable`): tiene que ganarle a `.th`
+   (que define su propio padding y viene después en este archivo) sin
+   depender del orden de las reglas. */
+.th.th-sortable {
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.th-sortable-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+}
+
+.th-sortable:hover {
+  color: var(--text);
+}
+
+.th-sortable-active {
+  color: var(--primary);
+}
+
+.sort-icon {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.th-sortable-active .sort-icon {
+  opacity: 1;
+}
+
+/* Cuando una columna ordenable además lleva un ícono de ayuda (ej. las
+   columnas de Activos con InfoTooltip): el tooltip queda afuera del
+   <button> que dispara el ordenamiento, para que pasar el mouse o hacer
+   click en el ícono no dispare también un cambio de orden. */
+.th-sortable .th-with-help {
+  padding: 10px 14px;
+}
+
+.th-sortable .th-with-help .th-sortable-btn {
+  padding: 0;
+  width: auto;
+}
+
+.th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--lightText);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.td {
+  padding: 14px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sin caja envolvente, el primer/último renglón de cada fila debe quedar
+   a ras del margen de la página en vez de tener el mismo padding interno
+   que las columnas centrales — así el texto se alinea con el título de
+   arriba en lugar de verse "flotando" con un huequito a la izquierda. */
+.th:first-child,
+.td:first-child {
+  padding-left: 0;
+}
+
+.th:last-child,
+.td:last-child {
+  padding-right: 0;
+}
+
+/* La columna de borrar es un botón de ancho fijo, no texto: mantiene un
+   poco de aire simétrico en vez de pegarse al borde. */
+.th.delete-cell,
+.td.delete-cell {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.table-row {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row:hover {
+  background-color: var(--background);
+}
+
+.no-transactions {
+  color: var(--lightText);
+  font-style: italic;
+  font-size: 13px;
+  padding: 8px 0;
+  display: block;
+}
+
+.badge {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.asset-symbol {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.asset-name {
+  font-size: 12px;
+  color: var(--lightText);
+}
+
+.action-button {
+  color: var(--lightText);
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 6px;
+  transition: color 0.15s, background-color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.action-button:hover {
+  color: var(--danger);
+  background-color: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.action-icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+/* Columna de "borrar": centrada, para que el botón (de ancho fijo) no
+   quede pegado al borde izquierdo de una columna más ancha que el ícono. */
+.delete-cell {
+  text-align: center;
+  vertical-align: middle;
+}
+
+@media (min-width: 640px) {
+  .header-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-aside {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-container > *:not(:first-child) {
+    border-left: none;
+    margin-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .asset-tables {
+    flex-direction: column;
+  }
+
+  .asset-tables > *:not(:first-child) {
+    border-left: none;
+    margin-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+}

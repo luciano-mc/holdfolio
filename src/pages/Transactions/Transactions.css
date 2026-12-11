@@ -1,0 +1,18 @@
+/* Los estilos de encabezado de columna ordenable (.th-sortable y afines)
+   se movieron a App.css: los usa también la tabla de Activos, y no tiene
+   sentido duplicar la misma regla en el CSS de cada página. */
+
+.badge-buy {
+  background-color: rgba(72, 187, 120, 0.15);
+  color: var(--positive);
+}
+
+.badge-sell {
+  background-color: rgba(210, 105, 30, 0.15);
+  color: var(--negative);
+}
+
+.badge-dividend {
+  background-color: color-mix(in srgb, var(--crypto) 15%, transparent);
+  color: var(--crypto);
+}
