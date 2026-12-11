@@ -107,6 +107,21 @@ jobs:
           echo "Notas de la versión:"
           cat release-notes.md
 
+      # Con releaseType "release" GitHub exige que el tag ya exista antes de
+      # crear la release publicada. Es idempotente: si el tag ya está (por un
+      # reintento de una corrida fallida), no hace nada.
+      - name: Crear el tag de la versión
+        if: steps.check.outputs.exists == 'false'
+        shell: bash
+        run: |
+          TAG="v${{ steps.pkg.outputs.version }}"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "El tag $TAG ya existe, no se vuelve a crear."
+          else
+            git tag "$TAG"
+            git push origin "$TAG"
+          fi
+
       - name: Compilar y publicar el instalador de Windows
         if: steps.check.outputs.exists == 'false'
         env:
