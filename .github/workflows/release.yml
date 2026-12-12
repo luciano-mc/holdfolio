@@ -139,22 +139,41 @@ jobs:
             -c.publish.owner="${{ github.repository_owner }}" \
             -c.publish.repo="${{ github.event.repository.name }}"
 
-      # Corta la corrida (en rojo) si falta alguno de los 3 archivos, en vez de
-      # publicar una release incompleta.
-      - name: Verificar los archivos generados
+      # electron-builder deja el instalador en disco con ESPACIOS ("Portafolio
+      # Setup 1.0.3.exe"), pero latest.yml (lo que lee la app instalada) apunta
+      # al nombre con GUIONES, que es el que GitHub termina sirviendo. Por eso
+      # acá se renombra antes de subir. Además corta la corrida (en rojo) si
+      # falta alguno de los 3 archivos o si latest.yml no apunta al .exe, en
+      # vez de publicar una release incompleta.
+      - name: Preparar y verificar los archivos generados
         if: steps.check.outputs.exists == 'false'
         shell: bash
         run: |
+          V="${{ steps.pkg.outputs.version }}"
+          echo "Contenido de release/ tras compilar:"
           ls -la release
-          for f in "release/Portafolio-Setup-${{ steps.pkg.outputs.version }}.exe" \
-                   "release/Portafolio-Setup-${{ steps.pkg.outputs.version }}.exe.blockmap" \
+          for ext in exe exe.blockmap; do
+            SPACED="release/Portafolio Setup $V.$ext"
+            DASHED="release/Portafolio-Setup-$V.$ext"
+            if [ -f "$SPACED" ] && [ ! -f "$DASHED" ]; then
+              mv "$SPACED" "$DASHED"
+            fi
+          done
+          for f in "release/Portafolio-Setup-$V.exe" \
+                   "release/Portafolio-Setup-$V.exe.blockmap" \
                    "release/latest.yml"; do
             if [ ! -s "$f" ]; then
               echo "::error::Falta el archivo $f"
               exit 1
             fi
           done
-          echo "Los 3 archivos están presentes."
+          if ! grep -q "Portafolio-Setup-$V.exe" release/latest.yml; then
+            echo "::error::latest.yml no referencia Portafolio-Setup-$V.exe:"
+            cat release/latest.yml
+            exit 1
+          fi
+          echo "Los 3 archivos están presentes y latest.yml es coherente."
+          cat release/latest.yml
 
       # Se crea como BORRADOR, se suben los archivos y recién al final se
       # publica: la app instalada nunca ve una release a medio subir.
