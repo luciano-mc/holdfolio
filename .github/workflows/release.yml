@@ -63,13 +63,16 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Versión a publicar: $VERSION"
 
+      # Solo cuenta como "ya publicada" una release que NO sea borrador: si una
+      # corrida anterior murió a mitad de camino y dejó un borrador, se rehace.
       - name: Comprobar si esa versión ya está publicada
         id: check
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view "v${{ steps.pkg.outputs.version }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+          IS_DRAFT=$(gh release view "v${{ steps.pkg.outputs.version }}" --repo "${{ github.repository }}" --json isDraft --jq .isDraft 2>/dev/null || echo "none")
+          if [ "$IS_DRAFT" = "false" ]; then
             echo "La versión ${{ steps.pkg.outputs.version }} ya tiene una release publicada. No se hace nada."
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
@@ -107,9 +110,8 @@ jobs:
           echo "Notas de la versión:"
           cat release-notes.md
 
-      # Con releaseType "release" GitHub exige que el tag ya exista antes de
-      # crear la release publicada. Es idempotente: si el tag ya está (por un
-      # reintento de una corrida fallida), no hace nada.
+      # GitHub exige que el tag exista antes de crear una release publicada.
+      # Es idempotente: si ya está (reintento de una corrida fallida), no hace nada.
       - name: Crear el tag de la versión
         if: steps.check.outputs.exists == 'false'
         shell: bash
@@ -122,11 +124,59 @@ jobs:
             git push origin "$TAG"
           fi
 
-      - name: Compilar y publicar el instalador de Windows
+      # Solo COMPILA (--publish never). La subida la hace el paso siguiente con
+      # la CLI de GitHub: electron-builder subía los archivos en paralelo y
+      # creaba la release dos veces, perdiendo el .exe y latest.yml (y aun así
+      # terminaba en verde). latest.yml se genera igual con --publish never.
+      # owner/repo se pasan explícitos para que app-update.yml (lo que usa la
+      # app instalada para buscar versiones) quede siempre bien armado.
+      - name: Compilar el instalador de Windows
         if: steps.check.outputs.exists == 'false'
+        shell: bash
+        run: |
+          npx vite build
+          npx electron-builder --win --publish never \
+            -c.publish.owner="${{ github.repository_owner }}" \
+            -c.publish.repo="${{ github.event.repository.name }}"
+
+      # Corta la corrida (en rojo) si falta alguno de los 3 archivos, en vez de
+      # publicar una release incompleta.
+      - name: Verificar los archivos generados
+        if: steps.check.outputs.exists == 'false'
+        shell: bash
+        run: |
+          ls -la release
+          for f in "release/Portafolio-Setup-${{ steps.pkg.outputs.version }}.exe" \
+                   "release/Portafolio-Setup-${{ steps.pkg.outputs.version }}.exe.blockmap" \
+                   "release/latest.yml"; do
+            if [ ! -s "$f" ]; then
+              echo "::error::Falta el archivo $f"
+              exit 1
+            fi
+          done
+          echo "Los 3 archivos están presentes."
+
+      # Se crea como BORRADOR, se suben los archivos y recién al final se
+      # publica: la app instalada nunca ve una release a medio subir.
+      - name: Publicar la release en GitHub
+        if: steps.check.outputs.exists == 'false'
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run release
+        run: |
+          VERSION="${{ steps.pkg.outputs.version }}"
+          TAG="v$VERSION"
+          REPO="${{ github.repository }}"
+          # Limpia un borrador previo (sin tocar el tag) si quedó de un intento fallido
+          gh release delete "$TAG" --repo "$REPO" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            "release/Portafolio-Setup-$VERSION.exe" \
+            "release/Portafolio-Setup-$VERSION.exe.blockmap" \
+            "release/latest.yml" \
+            --repo "$REPO" --title "$VERSION" --notes-file release-notes.md \
+            --verify-tag --draft
+          gh release edit "$TAG" --repo "$REPO" --draft=false --latest
+          echo "Release $TAG publicada."
 
 # ─────────────────────────────────────────────
 # Para agregar macOS/Linux más adelante, este job pasaría a una matriz:
