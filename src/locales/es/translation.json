@@ -69,7 +69,7 @@
       "upToDate": "Ya tenés la última versión.",
       "downloading": "Hay una versión nueva. Se está descargando en segundo plano; te vamos a avisar cuando esté lista para instalar.",
       "checkError": "No se pudo comprobar si hay actualizaciones.",
-      "hint": "La app busca actualizaciones automáticamente al abrirse. Cuando hay una nueva versión lista, va a aparecer un aviso arriba de todo para reiniciar e instalarla."
+      "hint": "Prueba de actualización: si ves este texto, la nueva versión se instaló correctamente."
     }
   },
   "assets": {
